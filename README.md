@@ -1,38 +1,39 @@
-<img src="./assets/shared-frame.svg" width="100%" alt="Divanshu Sharma · AI systems engineering. One encoded event fans out to 64 viewers.">
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/systems-cover-mobile.svg">
+  <img src="./assets/systems-cover.svg" width="100%" alt="Divanshu Sharma · Applied AI and ML systems · Agent runtimes, observability, and model evaluation.">
+</picture>
 
-I build and debug the systems around language models. My open-source work focuses on what happens as more people watch an agent run, its history grows, or an evaluation quietly drops a task.
+I build and debug systems around language models. Three questions run through my work: who pays for the next copy of an event, what happens when an agent’s history grows, and can I trust the score at the end of a run?
 
-[Portfolio](https://div90.vercel.app/) · [Résumé](./Divanshu_Resume.pdf) · [Merged contributions on GitHub](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Asdivyanshu90)
+[Portfolio](https://div90.vercel.app/) &nbsp; / &nbsp; [Résumé](./Divanshu_Resume.pdf) &nbsp; / &nbsp; [Merged work on GitHub](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Asdivyanshu90)
 
-## Selected upstream work
+## Inside two merged patches
 
-### Laminar · Encode once, share across viewers
+[![Laminar benchmark: median dispatch and encode time, 667 ms to 19 ms. Peak resident memory, 66.7 MiB to 4.3 MiB.](./assets/laminar-fanout.svg)](https://github.com/lmnr-ai/lmnr/pull/2838)
 
-When 64 viewers watch the same live trace, they all need the same event bytes. I changed the Rust backend to encode each broadcast once and share its immutable frame across local connections.
+**One event, 64 viewers.** Everyone watching the same trace needs identical bytes. I changed Laminar’s Rust backend to encode each broadcast once and share the frame across local connections. Median dispatch and encode time fell from **667 ms to 19 ms**, and peak RSS from **66.7 MiB to 4.3 MiB**, across three local runs with 64 receivers and 25 broadcasts of a 256 KiB payload. [Read the merged patch ↗](https://github.com/lmnr-ai/lmnr/pull/2838)
 
-| Local fan-out benchmark | Before | After |
-| --- | ---: | ---: |
-| Dispatch and encode time | 667 ms | **19 ms** |
-| Peak resident memory | 66.7 MiB | **4.3 MiB** |
+[![Rowboat benchmark: median sweep time, 602.32 ms to 29.34 ms for 100,000 references. An index advances along a stationary queue.](./assets/rowboat-queue.svg)](https://github.com/rowboatlabs/rowboat/pull/1483)
 
-Medians across three local runs with 64 receivers and 25 broadcasts of a 256 KiB payload. The regression test checks that two receivers share an allocation. [Merged Laminar PR #2838](https://github.com/lmnr-ai/lmnr/pull/2838)
+**Move the cursor. Leave the queue in place.** Rowboat’s retention sweep shifted an array every time it visited an ID. I changed it to walk the array by index, including child references appended along the way. The median fell from **602.32 ms to 29.34 ms** in 11 isolated Node.js runs with 100,000 references, a stub session repository, and an empty turn-file tree. [Read the merged patch ↗](https://github.com/rowboatlabs/rowboat/pull/1483)
 
-### Rowboat · Walk agent history without moving the queue
+## Try the gateway
 
-The retention sweep removed each visited ID from the front of an array. I replaced that operation with an index, preserving traversal order as child references are appended. At **100,000 references**, median sweep time fell from **602.32 ms to 29.34 ms** across 11 isolated Node.js runs with a stub session repository and an empty turn-file tree. [Merged Rowboat PR #1483](https://github.com/rowboatlabs/rowboat/pull/1483)
+**One request. Two healthy routes. Then the first provider disconnects.** Choose when to cut the connection and see what my router can still deliver.
 
-### Correctness across the agent stack
+[Disconnect before the first chunk →](./early.md) &nbsp; / &nbsp; [Disconnect after the first chunk →](./late.md)
 
-- **Mastra.** Asking for one unfiltered page of Upstash logs used to fetch the entire Redis list. The transport now reads just the requested range. [Merged PR #26173](https://github.com/mastra-ai/mastra/pull/26173)
-- **OpenCode.** A broken pipe could end a request on the first attempt. I fixed the retry classifier to recognize nested transport errors. In the local reproduction, the client recovered on attempt two. [Merged PR #56307](https://github.com/anomalyco/opencode/pull/56307)
-- **EleutherAI.** Two FLAN RTE prompts shared a task identifier. I restored the missing identifier and added a check that all nine names are unique. [Merged PR #4156](https://github.com/EleutherAI/lm-evaluation-harness/pull/4156)
+## From the repair log
 
-## Systems I built
+| Upstream | What changed |
+| --- | --- |
+| **Mastra** | An unfiltered page of Upstash logs now reads just the requested Redis range. [Merged fix ↗](https://github.com/mastra-ai/mastra/pull/26173) |
+| **OpenCode** | A broken pipe nested inside a transport error now uses the bounded retry path. The local reproduction recovered on attempt two. [Merged fix ↗](https://github.com/anomalyco/opencode/pull/56307) |
+| **EleutherAI** | Two FLAN RTE prompts shared an identifier. I restored the missing one and added a check for all nine names. [Merged fix ↗](https://github.com/EleutherAI/lm-evaluation-harness/pull/4156) |
 
-**AI Gateway.** Choose when a streaming provider disconnects and follow the result through my router. [Before the first chunk](./early.md) · [After the first chunk](./late.md)
+## On the workbench
 
-**Distributed training.** I stopped a two-rank CPU run halfway, restored it, and compared the next 15 losses with the uninterrupted run. All 15 matched bit for bit. [Checkpoint protocol and measurements](https://github.com/sdivyanshu90/build-your-own-distributed-training/blob/main/docs/CHECKPOINTING_AND_FAULT_TOLERANCE.md)
+- **Training across a restart.** I stopped a two-rank CPU run halfway and compared its next 15 losses with the uninterrupted run. All 15 matched bit for bit. [Checkpoint protocol and measurements](https://github.com/sdivyanshu90/build-your-own-distributed-training/blob/main/docs/CHECKPOINTING_AND_FAULT_TOLERANCE.md)
+- **Model behavior under a microscope.** Where did two checkpoints begin to disagree, and how did the evaluator turn the answers into scores? [Neural Bisect](https://github.com/sdivyanshu90/neural-bisect) · [EvalForge](https://github.com/sdivyanshu90/EvalForge)
 
-**Evaluation and debugging.** EvalForge inspects how an answer becomes a score. Neural Bisect investigates where two checkpoints begin to disagree. [EvalForge](https://github.com/sdivyanshu90/EvalForge) · [Neural Bisect](https://github.com/sdivyanshu90/neural-bisect)
-
-[Contribution archive](./OPEN_SOURCE.md) · [Wind up the Name Machine](./assets/name-machine.svg)
+[Explore the contribution archive](./OPEN_SOURCE.md) &nbsp; / &nbsp; [Wind up the Name Machine](./assets/name-machine.svg)

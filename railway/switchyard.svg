@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="228" viewBox="0 0 720 228" role="img" aria-labelledby="t d">
+<title id="t">The Switchyard</title><desc id="d">The view from the Midnight Local at The Switchyard.</desc>
+<defs>
+<linearGradient id="sky" x2=".32" y2="1"><stop stop-color="#13162f"/><stop offset=".55" stop-color="#39355a"/><stop offset="1" stop-color="#976779"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#625274"/><stop offset="1" stop-color="#141d36"/></linearGradient>
+<linearGradient id="glass" x2=".2" y2="1"><stop stop-color="#284c67"/><stop offset=".55" stop-color="#427e89"/><stop offset="1" stop-color="#93d7be"/></linearGradient>
+<linearGradient id="paint" x2="0" y2="1"><stop stop-color="#f8c296"/><stop offset=".2" stop-color="#d17469"/><stop offset="1" stop-color="#914b61"/></linearGradient>
+<pattern id="rivets" width="14" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.3" fill="#ffcaa0"/></pattern>
+</defs>
+<style>
+.viaduct{animation:travel 4s linear infinite}@keyframes travel{to{transform:translateX(-100px)}}.train{animation:idle 1.15s ease-in-out infinite alternate}.whale{animation:swim 5s ease-in-out infinite alternate}.mist{animation:drift 9s ease-in-out infinite alternate}.signal{animation:lamp 3s ease-in-out infinite alternate}.stars{animation:lamp 4s ease infinite alternate}.read{animation:trace 7s linear infinite}.wheel{transform-box:fill-box;transform-origin:center;animation:roll 2s linear infinite}
+@keyframes idle{to{transform:translateY(-1.6px)}}@keyframes swim{to{transform:translate(7px,-5px) rotate(-2deg)}}@keyframes drift{to{transform:translate(24px,-9px);opacity:.45}}@keyframes lamp{to{opacity:.45}}@keyframes roll{to{transform:rotate(360deg)}}@keyframes trace{to{stroke-dashoffset:-120}}
+@media(prefers-reduced-motion:reduce){.viaduct,.train,.whale,.mist,.stars,.signal,.read,.wheel{animation:none}}
+</style>
+<rect x="0" y="0" width="720" height="228" rx="0" fill="#171b36"/>
+<rect x="12" y="12" width="696" height="204" rx="26" fill="url(#sky)"/>
+<circle cx="62" cy="106" r="2" fill="#ffedcc"/>
+<circle cx="186" cy="51" r="1" fill="#ffedcc"/>
+<circle cx="226" cy="100" r="1" fill="#ffedcc"/>
+<circle cx="413" cy="41" r="2" fill="#ffedcc"/>
+<circle cx="540" cy="77" r="2" fill="#ffedcc"/>
+<circle cx="65" cy="76" r="2" fill="#ffedcc"/>
+<circle cx="315" cy="38" r="1" fill="#ffedcc"/>
+<circle cx="542" cy="45" r="2" fill="#ffedcc"/>
+<circle cx="536" cy="121" r="1" fill="#ffedcc"/>
+<circle cx="476" cy="100" r="2" fill="#ffedcc"/>
+<circle cx="64" cy="26" r="2" fill="#ffedcc"/>
+<circle cx="80" cy="95" r="2" fill="#ffedcc"/>
+<circle cx="372" cy="60" r="2" fill="#ffedcc"/>
+<circle cx="197" cy="89" r="2" fill="#ffedcc"/>
+<circle cx="262" cy="65" r="1" fill="#ffedcc"/>
+<circle cx="657" cy="40" r="2" fill="#ffedcc"/>
+<circle cx="288" cy="31" r="1" fill="#ffedcc"/>
+<circle cx="289" cy="135" r="1" fill="#ffedcc"/>
+<circle cx="289" cy="93" r="1" fill="#ffedcc"/>
+<circle cx="71" cy="130" r="1" fill="#ffedcc"/>
+<circle cx="642" cy="105" r="2" fill="#ffedcc"/>
+<circle cx="370" cy="115" r="2" fill="#ffedcc"/>
+<circle cx="241" cy="91" r="1" fill="#ffedcc"/>
+<circle cx="160" cy="43" r="2" fill="#ffedcc"/>
+<circle cx="384" cy="87" r="2" fill="#ffedcc"/>
+<circle cx="186" cy="131" r="2" fill="#ffedcc"/>
+<circle cx="464" cy="73" r="1" fill="#ffedcc"/>
+<circle cx="40" cy="54" r="2" fill="#ffedcc"/>
+<circle cx="423" cy="87" r="2" fill="#ffedcc"/>
+<circle cx="301" cy="28" r="1" fill="#ffedcc"/>
+<circle cx="387" cy="133" r="1" fill="#ffedcc"/>
+<circle cx="51" cy="119" r="1" fill="#ffedcc"/>
+<circle cx="307" cy="133" r="2" fill="#ffedcc"/>
+<circle cx="372" cy="121" r="1" fill="#ffedcc"/>
+<circle cx="227" cy="91" r="1" fill="#ffedcc"/>
+<circle cx="51" cy="81" r="1" fill="#ffedcc"/>
+<circle cx="82" cy="53" r="1" fill="#ffedcc"/>
+<circle cx="155" cy="133" r="1" fill="#ffedcc"/>
+<circle cx="240" cy="63" r="1" fill="#ffedcc"/>
+<circle cx="54" cy="46" r="1" fill="#ffedcc"/>
+<circle cx="266" cy="89" r="1" fill="#ffedcc"/>
+<circle cx="537" cy="37" r="1" fill="#ffedcc"/>
+<circle cx="378" cy="66" r="2" fill="#ffedcc"/>
+<circle cx="622" cy="67" r="1" fill="#ffedcc"/>
+<circle cx="219" cy="53" r="1" fill="#ffedcc"/>
+<path d="M26 180Q260 182 360 142T692 83" fill="none" stroke="#b1acb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="read" d="M26 180Q260 182 360 142T692 83" fill="none" stroke="#ffb56f" stroke-width="3" stroke-dasharray="4 116"/>
+<path d="M26 185Q260 182 360 150T692 102" fill="none" stroke="#b1acb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="read" d="M26 185Q260 182 360 150T692 102" fill="none" stroke="#ffb56f" stroke-width="3" stroke-dasharray="4 116"/>
+<path d="M26 190Q260 182 360 158T692 121" fill="none" stroke="#b1acb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="read" d="M26 190Q260 182 360 158T692 121" fill="none" stroke="#ffb56f" stroke-width="3" stroke-dasharray="4 116"/>
+<path d="M26 195Q260 182 360 166T692 140" fill="none" stroke="#b1acb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="read" d="M26 195Q260 182 360 166T692 140" fill="none" stroke="#ffb56f" stroke-width="3" stroke-dasharray="4 116"/>
+<path d="M26 200Q260 182 360 174T692 159" fill="none" stroke="#b1acb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="read" d="M26 200Q260 182 360 174T692 159" fill="none" stroke="#ffb56f" stroke-width="3" stroke-dasharray="4 116"/>
+<rect x="316" y="124" width="3" height="27" rx="0" fill="#171b36"/>
+<circle cx="317" cy="123" r="6" fill="#21404a"/>
+<g transform="translate(317 123)"><g class="signal"><circle cx="0" cy="0" r="3" fill="#91e4cd"/></g></g>
+<rect x="450" y="96" width="3" height="27" rx="0" fill="#171b36"/>
+<circle cx="451" cy="95" r="6" fill="#21404a"/>
+<g transform="translate(451 95)"><g class="signal"><circle cx="0" cy="0" r="3" fill="#91e4cd"/></g></g>
+<rect x="582" y="75" width="3" height="27" rx="0" fill="#171b36"/>
+<circle cx="583" cy="74" r="6" fill="#21404a"/>
+<g transform="translate(583 74)"><g class="signal"><circle cx="0" cy="0" r="3" fill="#91e4cd"/></g></g>
+<text x="38" y="58" fill="#ffedcc" font-family="Georgia,serif" font-size="32" letter-spacing="0">The Switchyard</text>
+<text x="39" y="84" fill="#e0c5ba" font-family="monospace" font-size="13" letter-spacing="1">WINDOW SEAT   /   1 OF 3</text>
+<rect x="25" y="199" width="670" height="4" rx="2" fill="#bc897b"/>
+</svg>

@@ -1,194 +1,35 @@
-<img src="./assets/name-machine.svg" alt="Divanshu Sharma’s Name Machine. A copper marble crosses my name twice. When the gate sticks on its second pass, a counterweight opens another route to the bell." width="100%">
+<img src="./assets/name-machine.svg" width="100%" alt="Divanshu Sharma’s Name Machine. A copper marble runs through my name twice. On the second lap a gate sticks and the marble takes the bypass to the bell.">
 
-I’m **Divanshu Sharma**, an applied AI and ML systems engineer. I like finding out what happens on the second pass.
+# Divanshu Sharma
 
-[Explore a system](#the-galleries) · [Read a fix](https://github.com/EleutherAI/lm-evaluation-harness/pull/4047/files) · [Résumé](./Divanshu_Resume.pdf)
+I build and debug systems around language models. The second lap of the little machine above is my favorite. The gate sticks, and you finally get to see what the extra track is for.
 
-## Visitor map
+[Portfolio](https://div90.vercel.app/) · [Résumé](./Divanshu_Resume.pdf) · [Open-source work](./OPEN_SOURCE.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./assets/museum-map-mobile-dark.svg">
-  <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="./assets/museum-map-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/museum-map-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/museum-map-light.svg">
-  <img alt="Floor plan for six galleries around the central Reality Atrium" src="./assets/museum-map-light.svg" width="100%">
-</picture>
+## Stop a training run halfway
 
-The map is arranged around the museum’s permanent stress test: **Reality**. Open any gallery placard below to inspect the artifact.
+One of my projects is a distributed training loop built from PyTorch primitives. I wanted to know whether I could stop a run at step 15, restart it, and get exactly the same loss at step 16. Restoring the weights gets you only partway there. The optimizer, learning-rate schedule, random generators, and position in the data all have to agree on what happens next.
 
-<p align="center">
-  <sub><strong>DIRECT ACCESS</strong></sub><br>
-  <a href="https://github.com/sdivyanshu90/EvalForge"><code>01 EVALUATION</code></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/sdivyanshu90/neural-bisect"><code>02 DEBUGGING</code></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/sdivyanshu90/FromScratchQuant"><code>03 EFFICIENCY</code></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/sdivyanshu90/build-your-own-ai-gateway"><code>04 ROUTING</code></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/sdivyanshu90/build-your-own-distributed-training"><code>05 SCALE</code></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/sdivyanshu90/build-your-own-code-interpreter"><code>06 SECURITY</code></a>
-</p>
+<img src="./assets/resume-comparator.svg" width="100%" alt="All 15 post-resume losses matched the uninterrupted run bit for bit in the two-rank CPU benchmark.">
 
-## The galleries
+In the two-rank CPU run, **all 15 losses after the restart matched bit for bit**. The detail I’d start with in the code is a tiny file called `_SUCCESS`. Rank zero writes it after every worker has finished saving. If a process dies mid-save, recovery can skip the unfinished checkpoint.
 
-<details>
-<summary><kbd>GALLERY 01</kbd> &nbsp; <strong>The Hall of False Confidence</strong></summary>
-<br>
+[Read the save protocol](https://github.com/sdivyanshu90/build-your-own-distributed-training/blob/main/docs/CHECKPOINTING_AND_FAULT_TOLERANCE.md) · [Inspect the benchmark records](https://github.com/sdivyanshu90/build-your-own-distributed-training/blob/main/benchmarks/results/20261014/resume.jsonl)
 
-`CATALOGUE E—01` · Evaluation systems · Mixed deterministic and model-based media
+## Inside the other machines
 
-**Observed anomaly**<br>
-A model can produce a plausible answer while the benchmark, dataset, scorer, or provider contract quietly measures the wrong thing.
+**When the answer changes.** I built Neural Bisect to investigate where two checkpoints begin to disagree. EvalForge looks at the other end of the experiment, where an answer becomes a score. [Trace a regression](https://github.com/sdivyanshu90/neural-bisect) · [Inspect an evaluation](https://github.com/sdivyanshu90/EvalForge)
 
-**Conserved invariant**<br>
-An evaluation should be reproducible, inspectable, crash-safe, and honest about uncertainty.
+**When memory gets tight.** FromScratchQuant is where I work through what rounding a weight costs. Start with a full-precision model, compress its weights, and measure what the smaller representation changes. [Explore quantization](https://github.com/sdivyanshu90/FromScratchQuant)
 
-### [VIEW ARTIFACT · EVALFORGE →](https://github.com/sdivyanshu90/EvalForge)
+**When a request leaves the model.** A gateway chooses where a request runs. A code interpreter decides what the resulting program can touch. I built both to work through those decisions in code. [Follow a request](https://github.com/sdivyanshu90/build-your-own-ai-gateway) · [Inspect the sandbox](https://github.com/sdivyanshu90/build-your-own-code-interpreter)
 
-</details>
+## Repairs in other people’s code
 
-<details>
-<summary><kbd>GALLERY 02</kbd> &nbsp; <strong>The Checkpoint That Changed Its Mind</strong></summary>
-<br>
+| What went wrong | Where the fix landed |
+| --- | --- |
+| The evaluation harness tried to open a cache before its parent directory existed. | [EleutherAI · cache initialization](https://github.com/EleutherAI/lm-evaluation-harness/pull/4047/files) |
+| A logging transport flushed one batch at shutdown and left the rest in memory. | [Mastra · drain the queue](https://github.com/mastra-ai/mastra/pull/26174/files) |
+| Model discovery returned the first page of a provider’s catalog and silently skipped the rest. | [Experiential · follow the next page](https://github.com/experientiallabs/experiential/pull/1056/files) |
 
-`CATALOGUE N—02` · Behavioral debugging · Representations, mechanisms, and training data
-
-**Observed anomaly**<br>
-Two checkpoints disagree, the aggregate metric moves, and the reason remains hidden inside millions of parameters.
-
-**Conserved invariant**<br>
-A behavioral regression should be traceable to a representation, intervention, mechanism, or influential training example.
-
-### [VIEW ARTIFACT · NEURAL BISECT →](https://github.com/sdivyanshu90/neural-bisect)
-
-</details>
-
-<details>
-<summary><kbd>GALLERY 03</kbd> &nbsp; <strong>The Compression Chamber</strong></summary>
-<br>
-
-`CATALOGUE Q—03` · Model efficiency · INT8, FP4, and NF4
-
-**Observed anomaly**<br>
-The model fits the mathematics and misses the machine: too much memory, too much latency, too much cost.
-
-**Conserved invariant**<br>
-Compression should make its numerical loss measurable through calibration, serialization, validation, and benchmarks.
-
-### [VIEW ARTIFACT · FROM-SCRATCH QUANTIZATION →](https://github.com/sdivyanshu90/FromScratchQuant)
-
-</details>
-
-<details>
-<summary><kbd>GALLERY 04</kbd> &nbsp; <strong>The Vanishing Provider</strong></summary>
-<br>
-
-`CATALOGUE G—04` · Provider infrastructure · Routing, failure, cost, and recovery
-
-**Observed anomaly**<br>
-The application behaves as though “the model” were one stable endpoint. The network knows otherwise.
-
-**Conserved invariant**<br>
-Requests should retain identity and policy across routing, failover, circuit breaking, rate limits, semantic caching, and observability.
-
-### [VIEW ARTIFACT · AI GATEWAY →](https://github.com/sdivyanshu90/build-your-own-ai-gateway)
-
-</details>
-
-<details>
-<summary><kbd>GALLERY 05</kbd> &nbsp; <strong>The Distributed Labyrinth</strong></summary>
-<br>
-
-`CATALOGUE D—05` · Distributed training · FSDP/ZeRO-3 and tensor parallelism
-
-**Observed anomaly**<br>
-One model becomes many shards; ownership, ordering, checkpoints, and recovery stop being local facts.
-
-**Conserved invariant**<br>
-Scaling should preserve mathematical equivalence and deterministic resume across devices and failures.
-
-### [VIEW ARTIFACT · DISTRIBUTED TRAINING →](https://github.com/sdivyanshu90/build-your-own-distributed-training)
-
-</details>
-
-<details>
-<summary><kbd>GALLERY 06</kbd> &nbsp; <strong>The Containment Wing</strong></summary>
-<br>
-
-`CATALOGUE S—06` · Secure execution · Containers, namespaces, seccomp, and cgroups
-
-**Observed anomaly**<br>
-Generated code needs enough authority to be useful and little enough authority to remain harmless.
-
-**Conserved invariant**<br>
-Every process, file, network request, queue, and resource must remain inside an explicit trust boundary.
-
-### [VIEW ARTIFACT · CODE INTERPRETER →](https://github.com/sdivyanshu90/build-your-own-code-interpreter)
-
-</details>
-
-## Special exhibition · Six things abstractions forget
-
-```text
-IDENTITY  A cache key decides when two things are “the same.”
-TIME      A retry policy decides which promises survive a delay.
-ENCODING  A parser decides what information crosses representation.
-STATE     A page token and a shutdown hook decide what gets remembered.
-SCALE     A distributed algorithm decides which local truths remain global.
-TRUST     A sandbox decides which powers cross into an untrusted process.
-```
-
-Different codebases keep producing these same six exhibits. The syntax changes. The boundary does not.
-
-## The conservation lab
-
-The public galleries show finished systems. Behind them is the repair archive: released fixes, merged patches, active investigations, and complete implementations closed by automated triage or contribution-process rules. This wall label updates itself from public GitHub evidence whenever the newest open restoration changes.
-
-<a href="https://github.com/pulls?q=is%3Apr+author%3Asdivyanshu90+is%3Aopen">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/now-on-view-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/now-on-view-light.svg">
-    <img alt="The most recently updated open pull request authored by Divanshu Sharma" src="./assets/now-on-view-light.svg" width="100%">
-  </picture>
-</a>
-
-**PERMANENT ACQUISITION · OBJECT 001** — [A cache parent directory that existed only in theory](https://github.com/EleutherAI/lm-evaluation-harness/pull/4047), restored upstream and released in [`lm-evaluation-harness v0.4.13`](https://github.com/EleutherAI/lm-evaluation-harness/releases/tag/v0.4.13).
-
-Each record preserves four facts independently:
-
-`INVARIANT → FAILURE → AUTHORED IMPLEMENTATION → UPSTREAM OUTCOME`
-
-### [ENTER THE OPEN-SOURCE CONSERVATION LAB →](./OPEN_SOURCE.md)
-
-## Curator’s note
-
-I’m **Divanshu Sharma**. I build AI systems at the layer between model behavior and production reality: evaluation, inference, retrieval, routing, observability, distributed training, security, and the strange failure modes hiding between them.
-
-The museum is playful. The engineering is literal. Every linked artifact is working code, and every conservation record points back to public evidence.
-
-[`PORTFOLIO`](https://div90.vercel.app/) &nbsp;·&nbsp; [`RÉSUMÉ`](./Divanshu_Resume.pdf) &nbsp;·&nbsp; [`CONSERVATION RECORDS`](./OPEN_SOURCE.md)
-
-<details>
-<summary><code>STAFF ONLY · open the maintenance door</code></summary>
-<br>
-
-Museum policy for handling fragile abstractions:
-
-```text
-01  Reproduce before explaining.
-02  Preserve the caller's intent across every boundary.
-03  Make terminal states explicit.
-04  Treat error behavior as part of the interface.
-05  Keep provenance even when another actor ships the repair.
-06  Leave the seam visible so the next failure is easier to find.
-```
-
-If you reached this room, you are exactly the sort of person I like building systems with.
-
-</details>
-
-<p align="center">
-  <sub><code>THE MUSEUM NEVER CLOSES · PLEASE EXIT THROUGH PRODUCTION</code></sub>
-</p>
+[Browse the repair archive](./OPEN_SOURCE.md#restoration-records) · [See what I’m working on](https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3Asdivyanshu90)

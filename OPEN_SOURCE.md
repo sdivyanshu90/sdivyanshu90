@@ -31,4 +31,4 @@
 <p><a href="https://github.com/EleutherAI/lm-evaluation-harness/pull/4156">Patch 4156</a> &nbsp;·&nbsp; <a href="https://github.com/EleutherAI/lm-evaluation-harness/pull/4156/files">Regression test</a></p>
 </details>
 <hr>
-<p><a href="./CONTRIBUTION_HISTORY.md">Full contribution archive</a> &nbsp;·&nbsp; <a href="https://github.com/issues?q=is%3Aissue+is%3Aopen+author%3Asdivyanshu90">Open investigations</a> &nbsp;·&nbsp; <a href="https://github.com/sdivyanshu90">Profile</a></p>
+<p><a href="./CONTRIBUTION_HISTORY.md">Selected contribution history</a> &nbsp;·&nbsp; <a href="https://github.com/issues?q=is%3Aissue+is%3Aopen+author%3Asdivyanshu90">Open investigations</a> &nbsp;·&nbsp; <a href="https://github.com/sdivyanshu90">Profile</a></p>

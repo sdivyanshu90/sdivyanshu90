@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260" role="img" aria-labelledby="t d"><title id="t">Contribution history</title><desc id="d">Six selected upstream merges, October to December 2026. Each dot marks a patch on its merge date.</desc><rect width="760" height="260" rx="9" fill="#25223e"/>
+<text x="22" y="31" font-size="16" fill="#d9ff72" font-family="monospace" font-weight="500">DIVANSHU SHARMA   /   UPSTREAM ATLAS</text>
+<text x="19" y="100" font-size="61" fill="#f5f0e3" font-family="sans-serif" font-weight="700">Contribution history</text>
+<text x="23" y="135" font-size="19" fill="#d3ccec" font-family="monospace" font-weight="500">Six selected merges  ·  October–December 2026</text>
+<path d="M33 198H724" stroke="#9690b1" stroke-width="2"/>
+<path d="M35.0 210v-34" stroke="#9990ba"/>
+<circle cx="35.0" cy="185" r="5" fill="#d9ff72"/>
+<text x="33.0" y="238" font-size="15" fill="#e9e2f4" font-family="monospace" font-weight="500">OCT 17</text>
+<path d="M487.20000000000005 210v-34" stroke="#9990ba"/>
+<circle cx="487.20000000000005" cy="185" r="5" fill="#d9ff72"/>
+<text x="454.20000000000005" y="238" font-size="15" fill="#e9e2f4" font-family="monospace" font-weight="500">NOV 20</text>
+<path d="M633.5 210v-44" stroke="#9990ba"/>
+<circle cx="633.5" cy="185" r="5" fill="#d9ff72"/>
+<circle cx="633.5" cy="171" r="5" fill="#d9ff72"/>
+<text x="579.5" y="238" font-size="15" fill="#e9e2f4" font-family="monospace" font-weight="500">DEC 01</text>
+<path d="M660.1 210v-34" stroke="#9990ba"/>
+<circle cx="660.1" cy="185" r="5" fill="#d9ff72"/>
+<text x="656.1" y="238" font-size="15" fill="#e9e2f4" font-family="monospace" font-weight="500">03</text>
+<path d="M713.3000000000001 210v-34" stroke="#9990ba"/>
+<circle cx="713.3000000000001" cy="185" r="5" fill="#d9ff72"/>
+<text x="707.3000000000001" y="238" font-size="15" fill="#e9e2f4" font-family="monospace" font-weight="500">07</text>
+</svg>

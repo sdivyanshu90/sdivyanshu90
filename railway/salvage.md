@@ -8,4 +8,4 @@ Two things the night crew fished out. Both had gone missing after a perfectly su
 
 **The rest of a model catalog.** A provider returned a page of models and a way to ask for the next one. Discovery stopped at the first page. I fixed the pagination so callers could see the whole catalog. [Follow the fix upstream](https://github.com/experientiallabs/experiential/pull/1056/files)
 
-[Browse the repair ledger](../OPEN_SOURCE.md#restoration-records) · [Catch the return train to the timetable →](../README.md)
+[Browse the repair ledger](../CONTRIBUTION_HISTORY.md#restoration-records) · [Catch the return train to the timetable →](../README.md)

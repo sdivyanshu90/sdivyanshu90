@@ -10,4 +10,4 @@ That gives me two places to start when a model’s score moves. **Neural Bisect*
 
 **Downstairs in the instrument shop** I keep two more experiments. One measures what gets lost when weights are compressed. The other follows a PyTorch training run across devices and through a restart. [Quantization from scratch](https://github.com/sdivyanshu90/FromScratchQuant) · [Distributed training](https://github.com/sdivyanshu90/build-your-own-distributed-training)
 
-[← Timetable](../README.md) · [Stay aboard for Low Tide Works →](./salvage.md)
+[See how I restored Icelandic to MELA](https://github.com/EleutherAI/lm-evaluation-harness/pull/4154) · [← Profile](../README.md) · [Stay aboard for Low Tide Works →](./salvage.md)

@@ -1,5 +1,5 @@
 <img width="100%" src="./assets/upstream-atlas/atlas.svg" alt="Upstream Atlas by Divanshu Sharma">
-<p>Start with a symptom. Open a case to see what failed, what I changed, and where the fix landed.</p>
+<p>Cases selected from my public upstream work. Start with a symptom. Open a case to see what failed, what I changed, and where the fix landed.</p>
 
 <h2>Five logs in. Two logs out.</h2>
 <p><code>STATE</code> &nbsp; Mastra &nbsp; · &nbsp; merged</p>
@@ -30,5 +30,16 @@
 <p>Restore the missing prompt identifier. Check that all nine names are unique and match their aliases.</p>
 <p><a href="https://github.com/EleutherAI/lm-evaluation-harness/pull/4156">Patch 4156</a> &nbsp;·&nbsp; <a href="https://github.com/EleutherAI/lm-evaluation-harness/pull/4156/files">Regression test</a></p>
 </details>
+<h2>What a trace costs to broadcast</h2>
+<p><code>MEMORY</code> &nbsp; Laminar &nbsp; · &nbsp; merged</p>
+<p>Each local viewer received identical event bytes. Encoding once and sharing the frame reduced median peak RSS from 66.7 to 4.3 MiB in three local runs with 64 receivers and 25 broadcasts of a 256 KiB payload. <a href="https://github.com/lmnr-ai/lmnr/pull/2838">Inspect the patch and benchmark</a></p>
+
+<h2>A catalog that stopped on page one</h2>
+<p><code>DISCOVERY</code> &nbsp; Experiential &nbsp; · &nbsp; merged</p>
+<p>Anthropic model discovery stopped after the first provider response. I followed successive cursors within a bounded page loop. For Gemini, a separate fix preserved the provider’s page token. <a href="https://github.com/experientiallabs/experiential/pull/1056">Anthropic patch</a> · <a href="https://github.com/experientiallabs/experiential/pull/867">Gemini patch</a></p>
+
+<h2>All the tool calls matched. Why build the matrix?</h2>
+<p><code>EVALUATION</code> &nbsp; Mastra &nbsp; · &nbsp; issue reported · upstream fix merged</p>
+<p>I reproduced unnecessary matrix construction when every expected tool call appeared in order. My report includes the fixture and timings. Upstream contributor intojhanurag implemented the fast path and retained the existing matcher for partial matches. <a href="https://github.com/mastra-ai/mastra/issues/32779">My report</a> · <a href="https://github.com/mastra-ai/mastra/pull/32801">Merged implementation</a></p>
 <hr>
-<p><a href="./CONTRIBUTION_HISTORY.md">Selected contribution history</a> &nbsp;·&nbsp; <a href="https://github.com/issues?q=is%3Aissue+is%3Aopen+author%3Asdivyanshu90">Open investigations</a> &nbsp;·&nbsp; <a href="https://github.com/sdivyanshu90">Profile</a></p>
+<p><a href="./CONTRIBUTION_HISTORY.md#organization-index">Browse all upstream organizations</a> &nbsp;·&nbsp; <a href="https://github.com/issues?q=is%3Aissue+is%3Aopen+author%3Asdivyanshu90">Open investigations</a> &nbsp;·&nbsp; <a href="https://github.com/sdivyanshu90">Profile</a></p>

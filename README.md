@@ -23,13 +23,18 @@ I build and debug systems around language models. Three questions run through my
 
 [Disconnect before the first chunk →](./early.md) &nbsp; / &nbsp; [Disconnect after the first chunk →](./late.md)
 
-## From the repair log
+## Beyond the benchmarks
+
+**Mastra.** My merged contributions include fixing shutdown to drain buffered logs, bounding reads for paginated Redis queries, and migrating agent tools to the correct API. I also reported the cost of scoring fully matched tool trajectories. Upstream merged a single-pass implementation for that case on 9 December. [Merged patches and the newer report](./CONTRIBUTION_HISTORY.md#mastra)
+
+**Across upstreams.** The public record includes agent runtimes, evaluation infrastructure, developer tools, observability, and earlier work in scientific Python and creative coding. [Browse by organization, with PR outcomes](./CONTRIBUTION_HISTORY.md#organization-index)
+
+### From the repair log
 
 | Upstream | What changed |
 | --- | --- |
-| **Mastra** | An unfiltered page of Upstash logs now reads just the requested Redis range. [Merged fix ↗](https://github.com/mastra-ai/mastra/pull/26173) |
 | **OpenCode** | A broken pipe nested inside a transport error now uses the bounded retry path. The local reproduction recovered on attempt two. [Merged fix ↗](https://github.com/anomalyco/opencode/pull/56307) |
-| **EleutherAI** | Two FLAN RTE prompts shared an identifier. I restored the missing one and added a check for all nine names. [Merged fix ↗](https://github.com/EleutherAI/lm-evaluation-harness/pull/4156) |
+| **EleutherAI** | The MELA group listed Arabic twice and omitted Icelandic. I restored coverage of all ten language tasks. [Merged fix ↗](https://github.com/EleutherAI/lm-evaluation-harness/pull/4154) |
 
 ## On the workbench
 

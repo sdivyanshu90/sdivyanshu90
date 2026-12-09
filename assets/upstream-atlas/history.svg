@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260" role="img" aria-labelledby="t d"><title id="t">Contribution history</title><desc id="d">311 public upstream PRs across 16 owners: 47 merged, 147 open, 117 closed unmerged. Snapshot on 9 December 2026.</desc><rect width="760" height="260" rx="9" fill="#25223e"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260" role="img" aria-labelledby="t d"><title id="t">Contribution history</title><desc id="d">Selected upstream case notes. Three paths show two sequences aligning despite an extra step.</desc><rect width="760" height="260" rx="9" fill="#25223e"/>
 <text x="22" y="31" font-size="16" fill="#d9ff72" font-family="monospace" font-weight="500">DIVANSHU SHARMA   /   UPSTREAM ATLAS</text>
 <text x="19" y="100" font-size="61" fill="#f5f0e3" font-family="sans-serif" font-weight="700">Contribution history</text>
-<text x="23" y="141" font-size="21" fill="#e9e2f4" font-family="monospace">311 upstream PRs · 16 owners</text>
-<rect x="23.0" y="167" width="105.9" height="18" rx="2" fill="#d9ff72"/>
-<text x="23.0" y="219" fill="#d9ff72" font-family="monospace" font-size="17">47 merged</text>
-<rect x="130.9" y="167" width="335.5" height="18" rx="2" fill="#b5a4ef"/>
-<text x="130.9" y="219" fill="#b5a4ef" font-family="monospace" font-size="17">147 open</text>
-<rect x="468.4" y="167" width="266.6" height="18" rx="2" fill="#ede8dd"/>
-<text x="468.4" y="219" fill="#ede8dd" font-family="monospace" font-size="17">117 closed unmerged</text>
-</svg>
+<text x="23" y="147" font-size="20" fill="#e9e2f4" font-family="monospace">Selected upstream case notes</text>
+<path d="M25 194h710" fill="none" stroke="#9b8cdc" stroke-width="2"/>
+<path d="M25 202h293q15 0 25 14t28 14h46q16 0 26-14t28-14h264" fill="none" stroke="#d9ff72" stroke-width="3"/>
+<circle cx="50" cy="194" r="4" fill="#b5a4ef"/><circle cx="50" cy="202" r="4" fill="#d9ff72"/><circle cx="140" cy="194" r="4" fill="#b5a4ef"/><circle cx="140" cy="202" r="4" fill="#d9ff72"/><circle cx="230" cy="194" r="4" fill="#b5a4ef"/><circle cx="230" cy="202" r="4" fill="#d9ff72"/><circle cx="500" cy="194" r="4" fill="#b5a4ef"/><circle cx="500" cy="202" r="4" fill="#d9ff72"/><circle cx="590" cy="194" r="4" fill="#b5a4ef"/><circle cx="590" cy="202" r="4" fill="#d9ff72"/><circle cx="680" cy="194" r="4" fill="#b5a4ef"/><circle cx="680" cy="202" r="4" fill="#d9ff72"/><circle cx="394" cy="230" r="5" fill="#d9ff72"/></svg>

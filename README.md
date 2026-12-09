@@ -23,18 +23,9 @@ I build and debug systems around language models. Three questions run through my
 
 [Disconnect before the first chunk →](./early.md) &nbsp; / &nbsp; [Disconnect after the first chunk →](./late.md)
 
-## Beyond the benchmarks
+## An investigation at Mastra
 
-**Mastra.** My merged contributions include fixing shutdown to drain buffered logs, bounding reads for paginated Redis queries, and migrating agent tools to the correct API. I also reported the cost of scoring fully matched tool trajectories. Upstream merged a single-pass implementation for that case on 9 December. [Merged patches and the newer report](./CONTRIBUTION_HISTORY.md#mastra)
-
-**Across upstreams.** The public record includes agent runtimes, evaluation infrastructure, developer tools, observability, and earlier work in scientific Python and creative coding. [Browse by organization, with PR outcomes](./CONTRIBUTION_HISTORY.md#organization-index)
-
-### From the repair log
-
-| Upstream | What changed |
-| --- | --- |
-| **OpenCode** | A broken pipe nested inside a transport error now uses the bounded retry path. The local reproduction recovered on attempt two. [Merged fix ↗](https://github.com/anomalyco/opencode/pull/56307) |
-| **EleutherAI** | The MELA group listed Arabic twice and omitted Icelandic. I restored coverage of all ten language tasks. [Merged fix ↗](https://github.com/EleutherAI/lm-evaluation-harness/pull/4154) |
+A tool-call sequence received a perfect score, yet scoring it still required a quadratic alignment matrix. I reproduced the cost with one extra permitted call inserted halfway through a matching sequence. That case became the basis for an upstream fast path. [Read the investigation and follow-up](./CONTRIBUTION_HISTORY.md#mastra)
 
 ## On the workbench
 

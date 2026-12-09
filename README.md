@@ -1,32 +1,8 @@
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./assets/museum-ticket-mobile-dark.svg">
-  <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="./assets/museum-ticket-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/museum-ticket-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/museum-ticket-light.svg">
-  <img alt="Admission ticket to Divanshu Sharma's Museum of Edge Cases" src="./assets/museum-ticket-light.svg" width="100%">
-</picture>
+<img src="./assets/name-machine.svg" alt="Divanshu Sharma’s Name Machine. A copper marble crosses my name twice. When the gate sticks on its second pass, a counterweight opens another route to the bell." width="100%">
 
-<p align="center">
-  <a href="#visitor-map"><strong>Enter museum</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#the-galleries"><strong>Browse collection</strong></a>
-  &nbsp;·&nbsp;
-  <a href="./OPEN_SOURCE.md"><strong>Visit conservation lab</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://div90.vercel.app/"><strong>Meet the curator</strong></a>
-</p>
+I’m **Divanshu Sharma**, an applied AI and ML systems engineer. I like finding out what happens on the second pass.
 
-<!-- Staff note: if you entered through source view, you have already found a boundary the public interface forgot to expose. -->
-
-## Visitor orientation
-
-> **I don’t collect technologies. I collect the assumptions that failed.**
-
-Welcome to a collection about the exact moment a clean abstraction meets an uncooperative world.
-
-Every gallery begins with something that worked: a model, a cache, a provider, a distributed job, a generated program. The exhibit begins when reality supplies the input its designer did not imagine. My work is to preserve that failure, understand the boundary it crossed, and build the system that survives it.
-
-**Curator:** Divanshu Sharma · Applied AI / ML Systems Engineer · Founding Engineer at Uniiq.ai
+[Explore a system](#the-galleries) · [Read a fix](https://github.com/EleutherAI/lm-evaluation-harness/pull/4047/files) · [Résumé](./Divanshu_Resume.pdf)
 
 ## Visitor map
 

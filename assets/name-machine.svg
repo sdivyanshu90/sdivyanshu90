@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 416" width="820" height="416" role="img" aria-labelledby="title desc">
+<title id="title">Divanshu Sharma · The Name Machine</title>
+<desc id="desc">A copper marble travels through lettering on a mechanical drawing. On its second lap a gate sticks, a counterweight drops and the marble takes an upper rail to a brass bell.</desc>
+<defs>
+ <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#9ca396" opacity=".46"/></pattern>
+ <radialGradient id="copper" cx=".32" cy=".25" r=".8"><stop stop-color="#ffecae"/><stop offset=".35" stop-color="#fba361"/><stop offset=".76" stop-color="#bb4d28"/><stop offset="1" stop-color="#672b22"/></radialGradient>
+ <linearGradient id="brass"><stop stop-color="#98713c"/><stop offset=".48" stop-color="#f1cd77"/><stop offset="1" stop-color="#98652c"/></linearGradient>
+</defs>
+<style>
+text{font-family:ui-monospace,monospace;fill:#254847}.rim,.ink,.shine,.rail,.guide{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rim{stroke:#193e3d;stroke-width:18}.ink{stroke:#456d66;stroke-width:11}.shine{stroke:#92a398;stroke-width:1.4}.rail{stroke:#ae7956;stroke-width:2.3}.guide{stroke:#97a39a;stroke-width:1.6}
+.gate{transform-origin:614px 124px;animation:gate 16s infinite}.bell{transform-origin:125px 285px;animation:ring 16s infinite}.weight{animation:drop 16s infinite}.lamp{animation:light 16s infinite}.bypass{animation:bridge 16s infinite;transform-origin:561px 70px}
+@keyframes gate{0%,17%,38%,100%{transform:rotate(0)}21%,32%{transform:rotate(54deg)}64%,66%{transform:rotate(5deg)}65%,68%{transform:rotate(0)}}
+@keyframes drop{0%,66%,94%,100%{transform:translateY(0)}70%,91%{transform:translateY(18px)}}
+@keyframes bridge{0%,66%,94%,100%{transform:rotate(-24deg)}70%,91%{transform:rotate(0)}}
+@keyframes ring{0%,39%,50%,88%,100%{transform:rotate(0)}40%,89%{transform:rotate(-19deg)}42%,91%{transform:rotate(12deg)}45%,94%{transform:rotate(-6deg)}}
+@keyframes light{0%,64%,94%,100%{fill:#e3bd68}68%,90%{fill:#ec704a}}
+.still{display:none}@media(prefers-reduced-motion:reduce){.moving{display:none}.still{display:inline}.gate,.bell,.weight,.lamp,.bypass{animation:none}}
+</style>
+<rect width="820" height="416" rx="14" fill="#f4eedc"/><rect x="9" y="9" width="802" height="398" rx="8" fill="url(#paper)" stroke="#9ba69a"/>
+<text x="34" y="45" font-size="21" font-weight="bold" letter-spacing="2">THE NAME MACHINE</text><text x="785" y="44" font-size="13" text-anchor="end" letter-spacing="1">MUSEUM OF EDGE CASES</text>
+<path class="guide" d="M32 57H788M32 346H788"/>
+<!-- The closed track returns the same marble to the lift after each pass. -->
+<path class="rail" d="M70 93V119Q70 125 78 125H225L251 161L279 125H690Q744 125 744 169V224Q744 284 687 284H151Q128 284 125 298Q117 325 83 325H65Q39 325 39 299V107Q39 88 55 88H70"/>
+<path class="guide" stroke-dasharray="3 4" d="M48 291V114M541 118V69H558M618 69H648V118"/>
+<path class="rail" d="M537 125Q546 125 546 112V82Q546 70 561 70M614 70Q635 70 635 91V105Q635 125 651 125"/>
+<path class="rail bypass" d="M561 70H615"/>
+<g class="weight"><path class="guide" d="M600 74V88"/><rect x="592" y="88" width="16" height="11" rx="2" fill="url(#brass)" stroke="#664d37"/></g>
+<g transform="translate(70.0 90)">
+<path class="rim" d="M0 70V0H18Q53 0 53 35T18 70Z"/>
+<path class="ink" d="M0 70V0H18Q53 0 53 35T18 70Z"/>
+<path class="shine" d="M0 70V0H18Q53 0 53 35T18 70Z"/>
+</g>
+<g transform="translate(151.8 90)">
+<path class="rim" d="M26 22V70"/>
+<path class="ink" d="M26 22V70"/>
+<path class="shine" d="M26 22V70"/>
+<circle cx="26" cy="1" r="8" fill="#365b56"/><circle class="lamp" cx="26" cy="1" r="5"/>
+</g>
+<g transform="translate(233.6 90)">
+<path class="rim" d="M0 0L26 70L53 0"/>
+<path class="ink" d="M0 0L26 70L53 0"/>
+<path class="shine" d="M0 0L26 70L53 0"/>
+</g>
+<g transform="translate(315.4 90)">
+<path class="rim" d="M0 70L26 0L53 70M10 46H43"/>
+<path class="ink" d="M0 70L26 0L53 70M10 46H43"/>
+<path class="shine" d="M0 70L26 0L53 70M10 46H43"/>
+</g>
+<g transform="translate(397.2 90)">
+<path class="rim" d="M0 70V0L53 70V0"/>
+<path class="ink" d="M0 70V0L53 70V0"/>
+<path class="shine" d="M0 70V0L53 70V0"/>
+</g>
+<g transform="translate(479.0 90)">
+<path class="rim" d="M50 9Q42 0 26 0Q2 0 2 18Q2 31 26 35Q51 39 51 53Q51 70 26 70Q9 70 0 61"/>
+<path class="ink" d="M50 9Q42 0 26 0Q2 0 2 18Q2 31 26 35Q51 39 51 53Q51 70 26 70Q9 70 0 61"/>
+<path class="shine" d="M50 9Q42 0 26 0Q2 0 2 18Q2 31 26 35Q51 39 51 53Q51 70 26 70Q9 70 0 61"/>
+</g>
+<g transform="translate(560.8 90)">
+<path class="rim" d="M0 0V70M53 0V70"/>
+<path class="ink" d="M0 0V70M53 0V70"/>
+<path class="shine" d="M0 0V70M53 0V70"/>
+</g>
+<g transform="translate(642.6 90)">
+<path class="rim" d="M0 0V47Q0 70 26 70T53 47V0"/>
+<path class="ink" d="M0 0V47Q0 70 26 70T53 47V0"/>
+<path class="shine" d="M0 0V47Q0 70 26 70T53 47V0"/>
+</g>
+<g transform="translate(190.0 206)">
+<path class="rim" d="M50 9Q42 0 26 0Q2 0 2 18Q2 31 26 35Q51 39 51 53Q51 70 26 70Q9 70 0 61"/>
+<path class="ink" d="M50 9Q42 0 26 0Q2 0 2 18Q2 31 26 35Q51 39 51 53Q51 70 26 70Q9 70 0 61"/>
+<path class="shine" d="M50 9Q42 0 26 0Q2 0 2 18Q2 31 26 35Q51 39 51 53Q51 70 26 70Q9 70 0 61"/>
+</g>
+<g transform="translate(280.0 206)">
+<path class="rim" d="M0 0V70M53 0V70M0 34H53"/>
+<path class="ink" d="M0 0V70M53 0V70M0 34H53"/>
+<path class="shine" d="M0 0V70M53 0V70M0 34H53"/>
+</g>
+<g transform="translate(370.0 206)">
+<path class="rim" d="M0 70L26 0L53 70M10 46H43"/>
+<path class="ink" d="M0 70L26 0L53 70M10 46H43"/>
+<path class="shine" d="M0 70L26 0L53 70M10 46H43"/>
+</g>
+<g transform="translate(460.0 206)">
+<path class="rim" d="M0 70V0H30Q52 0 52 18T30 36H0M26 36L54 70"/>
+<path class="ink" d="M0 70V0H30Q52 0 52 18T30 36H0M26 36L54 70"/>
+<path class="shine" d="M0 70V0H30Q52 0 52 18T30 36H0M26 36L54 70"/>
+</g>
+<g transform="translate(550.0 206)">
+<path class="rim" d="M0 70V0L26 40L53 0V70"/>
+<path class="ink" d="M0 70V0L26 40L53 0V70"/>
+<path class="shine" d="M0 70V0L26 40L53 0V70"/>
+</g>
+<g transform="translate(640.0 206)">
+<path class="rim" d="M0 70L26 0L53 70M10 46H43"/>
+<path class="ink" d="M0 70L26 0L53 70M10 46H43"/>
+<path class="shine" d="M0 70L26 0L53 70M10 46H43"/>
+</g>
+<g class="gate"><path d="M562 124H614" stroke="#153d3d" stroke-width="14"/><path d="M562 124H614" stroke="#c89e5d" stroke-width="8"/><circle cx="614" cy="124" r="4" fill="#244b47"/></g>
+<g class="bell"><path d="M125 284v8" stroke="#684e37" stroke-width="3"/><circle cx="125" cy="318" r="5" fill="#865a31"/><path d="M110 315q5-4 5-13a10 10 0 0 1 20 0q0 9 5 13z" fill="url(#brass)" stroke="#594c35" stroke-width="2"/></g>
+<text x="34" y="378" font-size="18" font-weight="bold">Applied AI / ML Systems</text>
+<text x="785" y="378" text-anchor="end" font-size="14">COPPER, BRASS &amp; ONE STICKING GATE</text>
+<g class="moving"><circle cx="70" cy="83" r="7" fill="url(#copper)" stroke="#683824" stroke-width="1.5"/>
+<animateMotion additive="replace" dur="16s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0;0.06;0.12;0.21;0.26;0.32;0.39;0.44;0.5;0.56;0.62;0.66;0.7;0.74;0.78;0.83;0.88;0.94;1.0" keyPoints="0.0000000;0.0496670;0.0958516;0.1436409;0.1741505;0.2443386;0.3977310;0.4257948;0.4883723;0.5380393;0.5842239;0.6320132;0.6320132;0.6508375;0.6860482;0.7559662;0.9093587;0.9374225;1.0000000" path="M0 0 V32 Q0 36 8 36 H150 L181 70 L209 36 H290 H467 H580 H620 Q668 36 668 85 V141 Q668 195 617 195 H81 Q61 195 55 210 Q47 236 13 236 H-5 Q-25 236 -25 216 V24 Q-25 0 0 0 V32 Q0 36 8 36 H150 L181 70 L209 36 H290 H467 h0 Q471 36 471 27 V-1 Q471 -19 491 -19 H544 Q571 -19 571 8 V22 Q571 36 581 36 H620 Q668 36 668 85 V141 Q668 195 617 195 H81 Q61 195 55 210 Q47 236 13 236 H-5 Q-25 236 -25 216 V24 Q-25 0 0 0"/></g>
+<circle class="still" cx="70" cy="83" r="7" fill="url(#copper)" stroke="#683824"/></svg>
